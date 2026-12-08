@@ -1,5 +1,4 @@
 <?php
-// DB Seeder. Jalankan dengan: php seed.php
 require __DIR__ . '/db.php';
 
 $daftarNama = [

@@ -1,6 +1,3 @@
--- Struktur database: Pembentukan Tim Pegawai RSUD Cengkareng (MySQL)
--- Jalankan pada database yang sudah dipilih (DB_NAME).
-
 CREATE TABLE IF NOT EXISTS mst_tim (
   tim_id   BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   tim_name VARCHAR(100) NOT NULL,

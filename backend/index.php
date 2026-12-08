@@ -1,14 +1,6 @@
 <?php
-// API backend. Jalankan dengan: php -S localhost:8000 index.php
-//   GET    /pegawai               -> daftar master pegawai
-//   GET    /tim                   -> daftar tim beserta anggotanya
-//   POST   /tim                   -> buat master tim        {tim_name}
-//   POST   /tim/{id}/pegawai      -> isi tim dari pegawai   {peg_id: [1,2,3]}
-//   DELETE /tim/{id}              -> hapus tim
-//   DELETE /anggota/{id}          -> hapus satu anggota dari tim
 require __DIR__ . '/db.php';
 
-// Front-end beda alamat/port, jadi CORS dibuka
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Headers: Content-Type');
 header('Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS');
@@ -25,22 +17,19 @@ $method = $_SERVER['REQUEST_METHOD'];
 if ($method == 'OPTIONS') exit;
 
 $jalur = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
-$jalur = preg_replace('#^(api/)?(index\.php/?)?#', '', $jalur); // agar jalan juga di Vercel
+$jalur = preg_replace('#^(api/)?(index\.php/?)?#', '', $jalur);
 $p     = explode('/', $jalur);
 $input = json_decode(file_get_contents('php://input'), true) ?? [];
 
 try {
-    // Daftar pegawai
     if ($p[0] == 'pegawai' && $method == 'GET') {
         balas(Pegawai::orderBy('peg_nama')->get());
     }
 
-    // Daftar tim + anggota
     if ($p[0] == 'tim' && !isset($p[1]) && $method == 'GET') {
         balas(Tim::with('anggota.pegawai')->get());
     }
 
-    // Buat master tim
     if ($p[0] == 'tim' && !isset($p[1]) && $method == 'POST') {
         $nama = trim($input['tim_name'] ?? '');
         if ($nama == '') balas(['message' => 'Nama tim wajib diisi.'], 422);
@@ -48,7 +37,6 @@ try {
         balas(['message' => 'Tim "' . $nama . '" berhasil dibuat.', 'data' => $tim], 201);
     }
 
-    // Isi tim dari master pegawai
     if ($p[0] == 'tim' && ($p[2] ?? '') == 'pegawai' && $method == 'POST') {
         $tim = Tim::find($p[1]);
         if (!$tim) balas(['message' => 'Tim tidak ditemukan.'], 404);
@@ -67,7 +55,6 @@ try {
         balas(['message' => $baru . ' pegawai berhasil ditambahkan ke ' . $tim->tim_name . '.']);
     }
 
-    // Hapus tim
     if ($p[0] == 'tim' && isset($p[1]) && $method == 'DELETE') {
         $tim = Tim::find($p[1]);
         if (!$tim) balas(['message' => 'Tim tidak ditemukan.'], 404);
@@ -76,7 +63,6 @@ try {
         balas(['message' => 'Tim "' . $tim->tim_name . '" berhasil dihapus.']);
     }
 
-    // Hapus satu anggota
     if ($p[0] == 'anggota' && isset($p[1]) && $method == 'DELETE') {
         if (!TimPeg::destroy($p[1])) balas(['message' => 'Anggota tidak ditemukan.'], 404);
         balas(['message' => 'Anggota berhasil dihapus dari tim.']);

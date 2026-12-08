@@ -1,11 +1,9 @@
 <?php
-// Koneksi database + model Eloquent (dipakai oleh index.php dan seed.php)
 require __DIR__ . '/vendor/autoload.php';
 
 use Illuminate\Database\Capsule\Manager as Capsule;
 use Illuminate\Database\Eloquent\Model;
 
-// Baca file .env
 $env = [];
 $baris_env = is_file(__DIR__ . '/.env') ? file(__DIR__ . '/.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
 foreach ($baris_env as $baris) {
@@ -14,12 +12,10 @@ foreach ($baris_env as $baris) {
     $env[trim($kunci)] = trim($nilai);
 }
 
-// Di Vercel tidak ada file .env, nilainya diambil dari Environment Variables
 foreach (['DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'DB_SSL', 'DB_SSL_CA'] as $kunci) {
     if (getenv($kunci) !== false) $env[$kunci] = getenv($kunci);
 }
 
-// Pengaturan SSL untuk database cloud
 $opsi = [];
 if (($env['DB_SSL'] ?? '') === 'REQUIRED') {
     $opsi[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
@@ -43,7 +39,6 @@ $capsule->addConnection([
 $capsule->setAsGlobal();
 $capsule->bootEloquent();
 
-// ---- Model ----
 class Tim extends Model
 {
     protected $table = 'mst_tim';
