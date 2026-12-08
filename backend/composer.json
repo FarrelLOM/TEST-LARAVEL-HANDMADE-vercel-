@@ -1,0 +1,6 @@
+{
+  "require": {
+    "php": "^8.3",
+    "illuminate/database": "^11.0"
+  }
+}
