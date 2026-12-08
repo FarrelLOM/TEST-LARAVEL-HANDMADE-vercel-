@@ -62,10 +62,8 @@
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script>
-  // Ganti kalau alamat backend berbeda
   const API = 'http://localhost:8000';
 
-  // Cegah teks nama dibaca sebagai HTML
   function esc(teks) {
     return $('<div>').text(teks).html();
   }
@@ -80,7 +78,6 @@
     pesan(teks, 'danger');
   }
 
-  // Kirim data ke API (POST / DELETE), tampilkan hasilnya
   function kirim(method, url, data) {
     $.ajax({
       url: API + url,
@@ -128,14 +125,12 @@
     }).fail(gagal);
   }
 
-  // Buat master tim
   $('#formTim').on('submit', function (e) {
     e.preventDefault();
     kirim('POST', '/tim', { tim_name: $('#tim_name').val() });
     $('#tim_name').val('');
   });
 
-  // Isi tim dari master pegawai
   $('#formAnggota').on('submit', function (e) {
     e.preventDefault();
     var timId = $('#pilihTim').val();
@@ -144,7 +139,6 @@
     kirim('POST', '/tim/' + timId + '/pegawai', { peg_id: pegawai });
   });
 
-  // Hapus tim / hapus anggota dari daftar
   $('#daftarTim').on('click', '.hapus-tim', function () {
     if (confirm('Hapus tim ini beserta anggotanya?')) kirim('DELETE', '/tim/' + $(this).data('id'));
   });

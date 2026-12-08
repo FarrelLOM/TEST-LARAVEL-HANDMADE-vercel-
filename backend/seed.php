@@ -2,7 +2,7 @@
 require __DIR__ . '/db.php';
 
 $daftarNama = [
-    'dr. Edward Singgih', 'Ns. Siti Zubaedah', 'Ns. Agus Pancawijaya', 'dr. Dewi Sartika', 'dr. Taufik Hidayat', 'Ns. Nur Amiliyah',
+    'dr. Edward Singgih', 'Ns. Amanah Zubaedah', 'Ns. Rohman Pancawijaya', 'dr. Dewi Sartika', 'dr. Taufik Rohayat', 'Ns. Nur Amiliyah',
     'dr. Andi Dahroni', 'Ns. Rina Beliam', 'dr. Joko Widodo', 'dr. Fitri Heryansari', 'Ns. Tatang Kurniawan', 'Ns. Yuni Mutia',
 ];
 

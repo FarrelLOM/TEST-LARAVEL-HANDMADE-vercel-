@@ -1,2 +1,5 @@
 /vendor
 .env
+aiven-ca.pem
+.gitignore
+.vercelignore
